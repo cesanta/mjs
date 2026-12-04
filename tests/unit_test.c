@@ -2248,6 +2248,14 @@ const char *test_for_in_loop(struct mjs *mjs) {
         ), &res));
   ASSERT_EQ(mjs->loop_addresses.len, 0);
 
+  /* Issue #322: mutating/deleting properties during for-in must not UAF */
+  ASSERT_EXEC_OK(mjs_exec(mjs,
+        STRINGIFY(
+          let a = [];
+          for (let i = 0; i < 10; i++) a.push(i);
+          for (let k in a) { a.splice(0, 1); }
+          a.length;
+        ), &res));
 
   mjs_disown(mjs, &res);
 

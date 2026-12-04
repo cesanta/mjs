@@ -245,14 +245,27 @@ int mjs_del(struct mjs *mjs, mjs_val_t obj, const char *name, size_t len) {
 }
 
 mjs_val_t mjs_next(struct mjs *mjs, mjs_val_t obj, mjs_val_t *iterator) {
+  struct mjs_object *o;
   struct mjs_property *p = NULL;
   mjs_val_t key = MJS_UNDEFINED;
 
+  if (!mjs_is_object(obj)) {
+    *iterator = MJS_UNDEFINED;
+    return MJS_UNDEFINED;
+  }
+
+  o = get_object_struct(obj);
   if (*iterator == MJS_UNDEFINED) {
-    struct mjs_object *o = get_object_struct(obj);
     p = o->properties;
   } else {
-    p = ((struct mjs_property *) get_ptr(*iterator))->next;
+    struct mjs_property *cur = (struct mjs_property *) get_ptr(*iterator);
+    struct mjs_property *q;
+    for (q = o->properties; q != NULL; q = q->next) {
+      if (q == cur) {
+        p = q->next;
+        break;
+      }
+    }
   }
 
   if (p == NULL) {
