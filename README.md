@@ -42,7 +42,7 @@ where it enables scripting for IoT devices.
   <dd>Print arguments to stdout, separated by space.</dd>
 
   <dt><tt>load('file.js', obj);</tt></dt>
-  <dd>Execute file <tt>file.js</tt>. <tt>obj</tt> paramenter is
+  <dd>Execute file <tt>file.js</tt>. <tt>obj</tt> parameter is
   optional. <tt>obj</tt> is a global namespace object.
   If not specified, a current global namespace is passed to the script,
   which allows <tt>file.js</tt> to modify the current namespace.</dd>
@@ -68,7 +68,7 @@ where it enables scripting for IoT devices.
       <tt>'abc'.at(0) === 0x61;</tt></dd>
 
   <dt><tt>'abc'.indexOf(substr[, fromIndex]);</tt></dt>
-  <dd>Return index of first occurence of substr within the string or `-1`
+  <dd>Return index of first occurrence of substr within the string or `-1`
   if not found.
       <tt>'abc'.indexOf('bc') === 1;</tt></dd>
 
@@ -148,10 +148,10 @@ linker script. mJS resolver uses `dlsym`-compatible signature.
 
 ## Converting structs to objects
 
-mJS provides a helper to facilitate coversion of C structs to JS objects.
-The functions is called `s2o` and takes two parameters: foreign pointer to
+mJS provides a helper to facilitate conversion of C structs to JS objects.
+The function is called `s2o` and takes two parameters: foreign pointer to
 the struct and foreign pointer to the struct's descriptor which specifies
-names and offsets of the struct's members. Here's an simple example:
+names and offsets of the struct's members. Here's a simple example:
 
 C/C++ side code:
 ```c
